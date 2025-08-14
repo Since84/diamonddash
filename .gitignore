@@ -11,3 +11,7 @@ apps/server/dev.db
 /build/
 /.turbo/
 coverage/
+
+# app builds
+apps/server/dist/
+apps/web/dist/
