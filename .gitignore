@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+.vscode/
+.env
+.env.local
+apps/server/.env
+apps/server/dev.db
+
+# build outputs
+/dist/
+/build/
+/.turbo/
+coverage/
