@@ -26,3 +26,24 @@ Prereqs: Node 20+, npm, Git.
    npm run dev
 
 See per-app READMEs for more.
+
+## CI
+
+A GitHub Actions workflow runs on push/PR to main:
+
+- npm ci
+- npm -w apps/server run prisma:generate
+- npm run typecheck
+- npm -w apps/server run build
+- npm -w apps/web run build
+
+Validate locally before pushing:
+
+- npm run typecheck
+- npm -w apps/server run build
+- npm -w apps/web run build
+
+Push to GitHub to trigger CI:
+
+- git remote add origin <repo-url>
+- git push -u origin main
