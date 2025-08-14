@@ -1,0 +1,22 @@
+{
+  "name": "diamonddash",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run -ws build",
+    "dev": "concurrently -n server,web -c green,cyan \"PORT=4001 npm -w apps/server run dev\" \"npm -w apps/web run dev\"",
+    "lint": "npm run -ws lint --if-present",
+    "format": "prettier -w .",
+    "typecheck": "npm run -ws typecheck --if-present",
+    "postinstall": "npm -w apps/server run prisma:generate || true"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4",
+    "@types/node": "^22.4.1"
+  }
+}
